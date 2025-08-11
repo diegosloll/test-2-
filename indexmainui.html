@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diego's Dungeon - Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    background: black;
+    color: #0f0;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+  }
+
+  #landing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    animation: fadeIn 1s ease;
+  }
+
+  h1 {
+    font-size: 3em;
+    animation: glitch 1.5s infinite;
+  }
+
+  @keyframes glitch {
+    0%, 100% { text-shadow: 2px 0 red, -2px 0 blue; }
+    20% { text-shadow: -2px 0 red, 2px 0 blue; }
+    40% { text-shadow: 2px 0 red, -2px 0 blue; }
+    60% { text-shadow: -2px 0 red, 2px 0 blue; }
+    80% { text-shadow: 2px 0 red, -2px 0 blue; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .login-box {
+    width: 300px;
+    text-align: center;
+  }
+
+  input {
+    background: black;
+    border: 1px solid #0f0;
+    color: #0f0;
+    padding: 10px;
+    margin: 10px 0;
+    width: 100%;
+    font-size: 1em;
+  }
+
+  button {
+    background: black;
+    border: 1px solid #0f0;
+    color: #0f0;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.2s ease-in-out;
+  }
+
+  button:hover {
+    background: #0f0;
+    color: black;
+  }
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+
+<div id="landing">
+  <h1>Diego's Dungeon</h1>
+  <div class="login-box">
+    <input type="text" placeholder="Username" id="username">
+    <input type="password" placeholder="Password" id="password">
+    <button onclick="enterSite()">Enter</button>
+  </div>
+</div>
+
+<script>
+  // Matrix rain
+  const canvas = document.getElementById("matrix");
+  const ctx = canvas.getContext("2d");
+  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth;
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const fontSize = 14;
+  const columns = canvas.width / fontSize;
+  const drops = Array(Math.floor(columns)).fill(1);
+
+  function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#0F0";
+    ctx.font = fontSize + "px monospace";
+    drops.forEach((y, i) => {
+      const text = letters.charAt(Math.floor(Math.random() * letters.length));
+      ctx.fillText(text, i * fontSize, y * fontSize);
+      if (y * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    });
+  }
+  setInterval(draw, 33);
+
+  function enterSite() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    if (user && pass) {
+      window.location.href = "chat.html";
+    } else {
+      alert("Missing credentials.");
+    }
+  }
+</script>
+</body>
+</html>
